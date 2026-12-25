@@ -2,11 +2,20 @@
 
 One sentence on what this is and who it is for.
 
-## Stack
+*Put a picture here. Keep it in `.images/`.*
 
-What it is built with, and anything unusual about how it fits together.
+A few sentences in your own words: what annoyed you or made you curious, and what you built because of it. This is the part
+people read, so write it the way you'd tell a friend.
 
-## Running it
+## What it does
+
+- Three to six things it does, the most useful first.
+
+## How it works
+
+A small diagram, and anything unusual about how the parts fit together.
+
+## Run it
 
 ```sh
 docker compose up
@@ -14,11 +23,13 @@ docker compose up
 
 Then open http://localhost:8080.
 
-## Layout
+## Project layout
 
 | Folder | What it is |
 | :--- | :--- |
 | `web/` | Replace with the real services |
+
+Part of [Project Graphite](https://project-graphite.com).
 
 ---
 
@@ -44,7 +55,9 @@ delete everything from this line down, and the placeholder text above.
    the lowercase repository name. For a static site the deployment's `kind` is `pages`, its `source`
    says how to build, and `values` holds only `IMAGE_TAG`. Ask an organisation owner to enter any
    `${NAME:?}` secrets in the console. Merging the platform pull request deploys the project.
-5. **Replace this README** with a screenshot, the live link, the stack and local instructions.
+5. **Fill in the README above.** Start with a picture and why the project exists, then the live link, the stack and
+   how to run it. [PixelPocket](https://github.com/Project-Graphite/pixelpocket) and [Strata](https://github.com/Project-Graphite/strata)
+   show two ways to do it.
 
 ## How CI works
 
