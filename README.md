@@ -72,5 +72,5 @@ Turn a stage off with its switch, for example `with: { deploy: false }`. The swi
 `deploy`, `secrets-scan` and `conventions`. Labels from `.github/labeler.yml` mark changes to
 `.github` as `ci` and Markdown as `docs`.
 
-Pull request titles follow `type(scope): summary`; the
-[conventions](https://github.com/Project-Graphite/docs/blob/main/reference/conventions.md) list the types.
+Pull request titles follow `type(scope): summary`, using one of `feat fix chore refactor docs test ci
+perf revert style build`.
