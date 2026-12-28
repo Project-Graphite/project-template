@@ -4,8 +4,7 @@ One sentence on what this is and who it is for.
 
 *Put a picture here. Keep it in `.images/`.*
 
-A few sentences in your own words: what annoyed you or made you curious, and what you built because of it. This is the part
-people read, so write it the way you'd tell a friend.
+In a few sentences, tell readers what inspired the project and what you built.
 
 ## What it does
 
@@ -48,25 +47,22 @@ delete everything from this line down, and the placeholder text above.
    `lint` and `test` targets.
 3. **Edit `compose.yaml`.** It is for local development only: bind mounts, hot reload and dev ports.
    Production is described in `platform`.
-4. **Add the project to Graphite.** Create it in the Hub's Studio at `/studio/projects/new`. To
-   deploy it, open a pull request in
-   [platform](https://github.com/Project-Graphite/platform) adding `deploy/<slug>/deployment.yml`,
-   `compose.yaml` (the services extend the fragments in `shared/`) and `values`, where `<slug>` is
-   the lowercase repository name. For a static site the deployment's `kind` is `pages`, its `source`
-   says how to build, and `values` holds only `IMAGE_TAG`. Ask an organisation owner to enter any
-   `${NAME:?}` secrets in the console. Merging the platform pull request deploys the project.
+4. **Add the project to Graphite.** Create it in Studio at `/studio/projects/new`. Open a pull request in [platform](https://github.com/Project-Graphite/platform) with `deploy/<slug>/deployment.yml`, using the lowercase repository name for `<slug>`.
+   - For containers, add `compose.yaml` and `values`. Extend the service definitions in `shared/`.
+   - For a static site, set `kind` to `pages`, define the build in `source` and keep only `IMAGE_TAG` in `values`.
+   - Ask an organisation owner to enter any `${NAME:?}` secrets in the console. Merging the platform pull request deploys the project.
 5. **Fill in the README above.** Start with a picture and why the project exists, then the live link, the stack and
    how to run it. [PixelPocket](https://github.com/Project-Graphite/pixelpocket) and [Strata](https://github.com/Project-Graphite/strata)
    show two ways to do it.
 
 ## How CI works
 
-`.github/workflows/pipeline.yml` calls the shared `reusable-pipeline` from
-[actions](https://github.com/Project-Graphite/actions). On a pull request it runs the checks, builds
-the images without pushing, scans for secrets and applies size and path labels. On a push to `main`
-it pushes the images and writes the new `IMAGE_TAG` into `platform/deploy/<slug>/values`, which
-deploys it. Until the platform pull request in step 4 is merged, the `Deploy` job on `main` fails
-with a message saying so; checks and image builds still run.
+`.github/workflows/pipeline.yml` calls `reusable-pipeline` from [actions](https://github.com/Project-Graphite/actions).
+
+- Pull requests run checks, build images without pushing them, scan for secrets and apply size and path labels.
+- Pushes to `main` publish images and update `IMAGE_TAG` in `platform/deploy/<slug>/values` to trigger deployment.
+
+Until the platform pull request in step 4 merges, the `Deploy` job fails on `main`. Checks and image builds still run.
 
 Turn a stage off with its switch, for example `with: { deploy: false }`. The switches are `checks`,
 `deploy`, `secrets-scan` and `conventions`. Labels from `.github/labeler.yml` mark changes to
